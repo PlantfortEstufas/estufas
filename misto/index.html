@@ -455,8 +455,26 @@
   <p id="p-sens">No pior canto da tabela, R$ 40/kg e 10 t/ha, o projeto inteiro cai para 27,0%. O mirtilo sozinho entrega 42,3%. Ou seja: se a framboesa decepcionar nas duas frentes, ela destrói valor em vez de criar. É por isso que o talhão piloto vem antes da área inteira.</p>
 </section>
 
+<section id="tributacao">
+  <h3><span class="num">07</span>Tributação na reforma</h3>
+  <p>A reforma tributária trata fruta in natura com alíquota zero de IBS e CBS. Isso vale para mirtilo e framboesa frescos, como para as demais frutas in natura. Processados, como polpa e geleia, podem ter outra tributação conforme o NCM — o que importa se o congelado entrar como canal de escoamento.</p>
+  <div class="tabela-wrap"><table>
+    <thead><tr><th>Operação</th><th>Tratamento</th><th>Efeito no plano</th></tr></thead>
+    <tbody>
+      <tr><td>Venda de mirtilo e framboesa frescos</td><td>Alíquota zero de IBS e CBS</td><td>Nenhum imposto sobre a receita das duas culturas</td></tr>
+      <tr><td>Polpa, geleia e demais processados</td><td>Tributação conforme o NCM</td><td>A ser verificado se o congelado virar canal; hoje não está no plano</td></tr>
+      <tr><td>Insumos agrícolas</td><td>Redução de 60% da alíquota</td><td>Substrato, muda, haste, fertilizante e defensivo entram com carga reduzida</td></tr>
+      <tr><td>Produtor com receita até R$ 3,6 milhões por ano</td><td>Por padrão não é contribuinte</td><td>Não recolhe IBS nem CBS, mas também não credita o imposto dos insumos e dos investimentos, que viram custo</td></tr>
+    </tbody>
+  </table></div>
+  <p id="p-trib-limite">Na maturidade o projeto fatura R$ 1.976.000 por ano, ou 54,9% do limite de R$ 3,6 milhões. Sobra R$ 1.624.000 de folga, o equivalente a 20,3 t de framboesa ao preço atual. O limite é de receita, não de área: a conta que precisa ser olhada a cada ano é essa, e não o 1,0 ha plantado.</p>
+  <div class="alerta">
+    <p><strong>O ano da implantação merece simulação do contador.</strong> O caminho mais simples é continuar como não contribuinte, e a operação cabe folgadamente no limite. Mas é justamente no primeiro ano que o investimento é alto — estufa, macrotúnel, fertirrigação e câmara fria — e, como não contribuinte, o imposto embutido nessas compras não gera crédito: fica no custo, já dentro dos valores deste plano. Vale o contador comparar os dois regimes no ano da implantação antes de fechar a estrutura.</p>
+  </div>
+</section>
+
 <section id="riscos">
-  <h3><span class="num">07</span>Riscos</h3>
+  <h3><span class="num">08</span>Riscos</h3>
   <div class="tabela-wrap"><table>
     <thead><tr><th>Risco</th><th>Impacto</th><th>Mitigação</th></tr></thead>
     <tbody>
@@ -473,7 +491,7 @@
 </section>
 
 <section id="proximos">
-  <h3><span class="num">08</span>O que confirmar antes de plantar framboesa</h3>
+  <h3><span class="num">09</span>O que confirmar antes de plantar framboesa</h3>
   <ol>
     <li><strong>Viveiro de long cane.</strong> Preço por haste, se é compra anual ou se o vaso fica para a safra seguinte, e se entregam haste já com frio acumulado. Começar pela Embrapa Clima Temperado, em Pelotas, que produz muda micropropagada de framboeseira.</li>
     <li><strong>Epamig de Maria da Fé.</strong> Os resultados numéricos do teste com Heritage em vaso, em casa de vegetação, sem frio e com picos de 40 °C. É a evidência mais próxima do clima de São Carlos.</li>
@@ -485,7 +503,7 @@
 </section>
 
 <section id="fontes">
-  <h3><span class="num">09</span>Fontes</h3>
+  <h3><span class="num">10</span>Fontes</h3>
   <ul class="fontes">
     <li><strong>Mirtilo:</strong> parâmetros oficiais do projeto, definidos pela Plantfort a partir de produtor em atividade visitado em 10 de setembro de 2026. Preços da CEAGESP para referência de mercado.</li>
     <li><strong>Framboesa, espaçamento, espaldeira e long cane:</strong> prática polonesa. Entrelinha de 2,5 a 3,0 m, 0,3 a 0,5 m na linha, 6.000 a 8.000 plantas por hectare em túnel; poste de 2 m a cada 5 a 6 m com arames a 70 e 130 cm; espaldeira de 23.000 a 36.000 zł por hectare; haste long cane de 4 a 8 zł, ou R$ 5,70 a R$ 11,40 convertidos. O plano usa R$ 6,00 por muda, informado pela Plantfort, que cai na borda de baixo dessa faixa. Produção de muda em vaso de 1,8 a 2 L com coco, desfolha no outono e câmara fria até a primavera.</li>
@@ -761,6 +779,10 @@
     // projeção
     h='';R.anos.forEach(function(a){h+='<tr><td>Ano '+a.ano+'</td>'+tdn(dec(a.mkg/1000,1))+tdn(dec(a.fkg/1000,1))+tdn(br(a.rec))+tdn(br(a.custo))+tdn(br(a.e),a.e<0?'neg':'')+tdn(br(a.acum),a.acum<0?'neg':(a.ano===R.pb?'rec':''))+'</tr>';});
     setH('proj',h);
+    (function(){var LIM=3600000, rec=m.rec, folga=LIM-rec;
+      setT('p-trib-limite', rec<=LIM
+        ? 'Na maturidade o projeto fatura '+rs(rec)+' por ano, ou '+pct(rec/LIM)+' do limite de R$ 3,6 milhões. Sobra '+rs(folga)+' de folga, o equivalente a '+dec(folga/(P.f_preco||1)/1000,1)+' t de framboesa ao preço atual. O limite é de receita, não de área: a conta que precisa ser olhada a cada ano é essa, e não o 1,0 ha plantado.'
+        : 'Na maturidade o projeto fatura '+rs(rec)+' por ano e passa do limite de R$ 3,6 milhões em '+rs(rec-LIM)+'. Nesse cenário o produtor vira contribuinte de IBS e CBS: a venda de fruta fresca continua com alíquota zero, mas o regime muda e o contador precisa ser consultado antes.');})();
     setT('l-proj','Caixa acumulado parte de −R$ '+br(R.capex)+'. Sem imposto de renda e sem juros. Preços fixos de R$ '+dec(P.m_preco,0)+'/kg no mirtilo e R$ '+dec(P.f_preco,0)+'/kg na framboesa, em reais correntes.');
     setT('cap-chart',(R.pb?'O caixa acumulado cruza o zero no ano '+R.pb+'.':'O caixa acumulado não cruza o zero em dez anos.')+' Passe o mouse sobre as barras.');
     drawChart(R);
